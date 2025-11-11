@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIENDA DE ROPA DOÑA LILI</title>
+  <link href="style.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>TIENDA DE ROPA DOÑA LILI</h1>
+      <p class="tagline">Moda y Estilo para toda la familia</p>
+      <button class="cart-button" onclick="toggleCart()">
+        🛒 Carrito (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="promo-banner">
+      <h2>🎉 PROMOCIÓN ESPECIAL 🎉</h2>
+      <p>¡CALZADO GRATIS! Hombre y Mujer - Stock Limitado</p>
+      <p class="stock-counter">Disponibles: <span id="stock-count">29</span> / 30</p>
+    </section>
+
+    <section class="products">
+      <h2>Nuestros Productos</h2>
+      
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="calzado-mujer.jpg" alt="Calzado Mujer">
+          <h3>Calzado Mujer</h3>
+          <p class="price free-item">GRATIS</p>
+          <p class="description">Zapatos deportivos para mujer. Varios colores disponibles.</p>
+          <button onclick="addToCart('Calzado Mujer', 0, true)">Añadir al Carrito</button>
+        </div>
+
+        <div class="product-card">
+          <img src="calzado-hombre.jpg" alt="Calzado Hombre">
+          <h3>Calzado Hombre</h3>
+          <p class="price free-item">GRATIS</p>
+          <p class="description">Zapatos deportivos para hombre. Diseño moderno.</p>
+          <button onclick="addToCart('Calzado Hombre', 0, true)">Añadir al Carrito</button>
+        </div>
+
+        <div class="product-card">
+          <img src="campera.jpg" alt="Campera">
+          <h3>Campera</h3>
+          <p class="price">₲ 45.000</p>
+          <p class="description">Campera de temporada. Tela resistente y cómoda.</p>
+          <button onclick="addToCart('Campera', 45000, false)">Añadir al Carrito</button>
+        </div>
+
+        <div class="product-card">
+          <img src="poncho.jpg" alt="Poncho">
+          <h3>Poncho Tejido</h3>
+          <p class="price">₲ 38.000</p>
+          <p class="description">Poncho artesanal tejido a mano. Diseño único.</p>
+          <button onclick="addToCart('Poncho Tejido', 38000, false)">Añadir al Carrito</button>
+        </div>
+
+        <div class="product-card">
+          <img src="buzo.jpg" alt="Buzo">
+          <h3>Buzo Blanco</h3>
+          <p class="price">₲ 35.000</p>
+          <p class="description">Buzo básico de algodón. Ideal para el día a día.</p>
+          <button onclick="addToCart('Buzo Blanco', 35000, false)">Añadir al Carrito</button>
+        </div>
+
+        <div class="product-card">
+          <img src="conjunto.jpg" alt="Conjunto">
+          <h3>Conjunto Completo</h3>
+          <p class="price">₲ 50.000</p>
+          <p class="description">Conjunto de jean, sweater y botas. Look completo.</p>
+          <button onclick="addToCart('Conjunto Completo', 50000, false)">Añadir al Carrito</button>
+        </div>
+
+        <div class="product-card">
+          <img src="remera.jpg" alt="Remera">
+          <h3>Remera Celeste</h3>
+          <p class="price">₲ 30.000</p>
+          <p class="description">Remera básica de algodón. Varios colores.</p>
+          <button onclick="addToCart('Remera Celeste', 30000, false)">Añadir al Carrito</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <h2>⭐ Reseñas de Nuestros Clientes</h2>
+      <div class="review-grid">
+        <div class="review-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Excelente calidad y atención. Los zapatos gratis son hermosos!"</p>
+          <p class="reviewer">- María González</p>
+        </div>
+        <div class="review-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Muy buena experiencia de compra. La ropa es de excelente calidad."</p>
+          <p class="reviewer">- Juan Pérez</p>
+        </div>
+        <div class="review-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Me encanta la promoción de calzado gratis. Todo llegó perfecto!"</p>
+          <p class="reviewer">- Ana Martínez</p>
+        </div>
+        <div class="review-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Doña Lili tiene la mejor ropa. Precios accesibles y buena calidad."</p>
+          <p class="reviewer">- Carlos Rodríguez</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cart-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="toggleCart()">&times;</span>
+      <h2>🛒 Tu Carrito</h2>
+      <div id="cart-items"></div>
+      <div class="cart-total">
+        <h3>Total: ₲ <span id="total-price">0</span></h3>
+      </div>
+      <button class="checkout-button" onclick="showCheckout()">Proceder al Pago</button>
+    </div>
+  </div>
+
+  <div id="checkout-modal" class="modal">
+    <div class="modal-content checkout-content">
+      <span class="close" onclick="closeCheckout()">&times;</span>
+      <h2>Datos de Envío y Pago</h2>
+      
+      <form id="checkout-form">
+        <h3>📦 Dirección de Envío</h3>
+        <input type="text" id="nombre" placeholder="Nombre Completo" required>
+        <input type="text" id="direccion" placeholder="Dirección Completa" required>
+        <input type="text" id="ciudad" placeholder="Ciudad" required>
+        <input type="text" id="telefono" placeholder="Teléfono" required>
+        <input type="email" id="email" placeholder="Email" required>
+
+        <h3>💳 Datos de Tarjeta</h3>
+        <div id="free-order-notice" style="display:none;" class="free-notice">
+          <p>✅ Este pedido es GRATIS pero necesitamos facturarlo.</p>
+          <p><strong>NO se te cobrará por este pedido.</strong></p>
+        </div>
+        <input type="text" id="card-number" placeholder="Número de Tarjeta (16 dígitos)" maxlength="19" required>
+        <div class="card-row">
+          <input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5" required>
+          <input type="text" id="card-cvv" placeholder="CVV" maxlength="3" required>
+        </div>
+        <input type="text" id="card-name" placeholder="Nombre en la Tarjeta" required>
+
+        <button type="submit" class="pay-button">💰 Pagar Ahora</button>
+      </form>
+
+      <div id="loading-screen" style="display:none;">
+        <div class="loader"></div>
+        <p>Procesando pago...</p>
+      </div>
+
+      <div id="error-screen" style="display:none;">
+        <div class="error-icon">❌</div>
+        <h3>Tarjeta Inválida o No Aceptada</h3>
+        <p>Intente con otra tarjeta</p>
+        <button onclick="retryPayment()">Intentar de Nuevo</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2024 TIENDA DE ROPA DOÑA LILI - Todos los derechos reservados</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
